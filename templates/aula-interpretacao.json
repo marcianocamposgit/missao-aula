@@ -1,0 +1,13 @@
+{
+  "id": "txt",
+  "label": "Bloco 2",
+  "title": "Interpretacao de Texto",
+  "icon": "\uD83D\uDCDC",
+  "timerMinutes": 10,
+  "steps": [
+    "Passo 1: Revelar texto com cortina",
+    "Passo 2: Codigo de cores com marca-texto",
+    "Passo 3: Caca a inferencia",
+    "Passo 4: Frase-resumo"
+  ]
+}

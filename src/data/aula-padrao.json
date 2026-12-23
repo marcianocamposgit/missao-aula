@@ -1,0 +1,29 @@
+{
+  "timerMinutes": 10,
+  "blocks": [
+    {
+      "id": "mat",
+      "label": "Bloco 1",
+      "title": "Fracoes - Inventario",
+      "icon": "\uD83D\uDCD0",
+      "steps": [
+        "Preparar a barra de 12 quadradinhos",
+        "Pintar 1/3 de azul e 1/4 de verde",
+        "Comparar e achar a sobra (5/12)",
+        "Equivalencia livre (1/2 = 6/12)"
+      ]
+    },
+    {
+      "id": "txt",
+      "label": "Bloco 2",
+      "title": "Interpretacao - Patch Notes",
+      "icon": "\uD83D\uDCDC",
+      "steps": [
+        "Revelar texto com cortina + 1a leitura",
+        "Grifar: amarelo=fato, azul=causa, rosa=quem",
+        "Riscar caminhos bloqueados (X vermelho)",
+        "Frase-resumo de ate 8 palavras"
+      ]
+    }
+  ]
+}

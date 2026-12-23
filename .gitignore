@@ -1,0 +1,8 @@
+# Artefato compilado
+dist/*.wgt
+
+# Sistema / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+        id="http://marcianocampos.local/missao-aula"
+        version="1.0"
+        width="320"
+        height="460">
+    <name>Missao de Aula</name>
+    <description>HUD de timer visual e checklist de micro-vitorias</description>
+    <content src="index.html"/>
+</widget>

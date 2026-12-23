@@ -1,0 +1,13 @@
+{
+  "id": "mat",
+  "label": "Bloco 1",
+  "title": "Matematica",
+  "icon": "\uD83D\uDCD0",
+  "timerMinutes": 10,
+  "steps": [
+    "Passo 1: Preparacao na lousa",
+    "Passo 2: Micro-vitoria 1",
+    "Passo 3: Micro-vitoria 2",
+    "Passo 4: Fechamento rapido"
+  ]
+}

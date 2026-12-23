@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=320">
+<title>Missao de Aula</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    width: 320px;
+    min-height: 460px;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #16213e, #0f3460);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e94560;
+  }
+  .header h1 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .block-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .block-badge.mat { background: #0f3460; border: 1px solid #4ea8de; color: #4ea8de; }
+  .block-badge.txt { background: #1a0f3e; border: 1px solid #c77dff; color: #c77dff; }
+
+  /* ── Timer ── */
+  .timer-section {
+    padding: 16px 16px 12px;
+    text-align: center;
+  }
+  .timer-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .timer-bar-track {
+    width: 100%;
+    height: 18px;
+    background: #2a2a3e;
+    border-radius: 9px;
+    overflow: hidden;
+    position: relative;
+  }
+  .timer-bar-fill {
+    height: 100%;
+    border-radius: 9px;
+    transition: width 1s linear, background-color 2s ease;
+    width: 100%;
+  }
+  .timer-display {
+    font-size: 28px;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    margin-top: 6px;
+    letter-spacing: 2px;
+  }
+  .timer-controls {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .timer-controls button {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .timer-controls button:active { transform: scale(0.95); }
+  .btn-start { background: #2d6a4f; color: #b7e4c7; }
+  .btn-pause { background: #e76f51; color: #fff; }
+  .btn-reset { background: #333; color: #aaa; }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #444, transparent);
+    margin: 0 16px;
+  }
+
+  /* ── Checklist ── */
+  .checklist-section {
+    padding: 12px 16px;
+    flex: 1;
+  }
+  .checklist-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #888;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .checklist-title .icon { font-size: 14px; }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .step:hover { background: rgba(255,255,255,0.04); }
+  .step:active { transform: scale(0.98); }
+
+  .step-check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 6px;
+    border: 2px solid #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-top: 1px;
+  }
+  .step.done .step-check {
+    border-color: #2d6a4f;
+    background: #2d6a4f;
+    color: #fff;
+  }
+  .step.done .step-check::after { content: '\2713'; }
+
+  .step-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #ccc;
+    transition: color 0.3s;
+  }
+  .step.done .step-text {
+    color: #666;
+    text-decoration: line-through;
+    text-decoration-color: #444;
+  }
+
+  /* ── Celebration ── */
+  .celebration {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+  }
+  .celebration.active { display: block; }
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: confettiFall 1.2s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── Block switch ── */
+  .footer {
+    padding: 10px 16px 14px;
+    text-align: center;
+  }
+  .switch-btn {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #444;
+    border-radius: 10px;
+    background: transparent;
+    color: #ccc;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.5px;
+  }
+  .switch-btn:hover { border-color: #888; color: #fff; }
+  .switch-btn:active { transform: scale(0.97); }
+
+  /* ── Progress dots ── */
+  .progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #333;
+    transition: background 0.3s;
+  }
+  .dot.filled { background: #2d6a4f; }
+
+  /* ── All-done banner ── */
+  .all-done {
+    display: none;
+    text-align: center;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #b7e4c7;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .all-done.show { display: block; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 id="headerTitle">Missao de Aula</h1>
+  <span class="block-badge mat" id="blockBadge">Bloco 1</span>
+</div>
+
+<div class="timer-section">
+  <div class="timer-label">Tempo do Bloco</div>
+  <div class="timer-bar-track">
+    <div class="timer-bar-fill" id="timerBar"></div>
+  </div>
+  <div class="timer-display" id="timerDisplay">10:00</div>
+  <div class="timer-controls">
+    <button class="btn-start" id="btnStart" onclick="toggleTimer()">Iniciar</button>
+    <button class="btn-reset" onclick="resetTimer()">Reset</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="checklist-section">
+  <div class="checklist-title">
+    <span class="icon" id="checklistIcon">&#x1F4D0;</span>
+    <span id="checklistLabel">Micro-vitorias</span>
+  </div>
+  <div id="checklist"></div>
+  <div class="progress-dots" id="progressDots"></div>
+  <div class="all-done" id="allDone">Bloco completo!</div>
+</div>
+
+<div class="footer">
+  <button class="switch-btn" id="switchBtn" onclick="switchBlock()">
+    Trocar para Interpretacao
+  </button>
+</div>
+
+<div class="celebration" id="celebration"></div>
+
+<script>
+// ── Audio via Web Audio API (micro-celebration sounds) ──
+var audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e) { /* silent fallback */ }
+  }
+  return audioCtx;
+}
+
+function playCheckSound() {
+  var ctx = getAudioCtx();
+  if (!ctx) return;
+  var osc = ctx.createOscillator();
+  var gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(600, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.12);
+  gain.gain.setValueAtTime(0.15, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+  osc.start(ctx.currentTime);
+  osc.stop(ctx.currentTime + 0.25);
+}
+
+function playAllDoneSound() {
+  var ctx = getAudioCtx();
+  if (!ctx) return;
+  var notes = [523, 659, 784, 1047];
+  notes.forEach(function(freq, i) {
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.3);
+    osc.start(ctx.currentTime + i * 0.12);
+    osc.stop(ctx.currentTime + i * 0.12 + 0.3);
+  });
+}
+
+// ── Confetti ──
+function spawnConfetti() {
+  var el = document.getElementById('celebration');
+  el.innerHTML = '';
+  el.classList.add('active');
+  var colors = ['#4ea8de','#2d6a4f','#e94560','#f4a261','#c77dff','#b7e4c7'];
+  for (var i = 0; i < 24; i++) {
+    var c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = (Math.random() * 300 + 10) + 'px';
+    c.style.top = (Math.random() * -40) + 'px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = (Math.random() * 0.4) + 's';
+    c.style.width = (5 + Math.random() * 6) + 'px';
+    c.style.height = (5 + Math.random() * 6) + 'px';
+    el.appendChild(c);
+  }
+  setTimeout(function() { el.classList.remove('active'); }, 1500);
+}
+
+// ── Block data ──
+var blocks = {
+  mat: {
+    label: 'Bloco 1',
+    badgeClass: 'mat',
+    icon: '\uD83D\uDCD0',
+    title: 'Fracoes — Inventario',
+    switchText: 'Trocar para Interpretacao',
+    steps: [
+      'Preparar a barra de 12 quadradinhos',
+      'Pintar 1/3 de azul e 1/4 de verde',
+      'Comparar e achar a sobra (5/12)',
+      'Equivalencia livre (1/2 = 6/12)'
+    ]
+  },
+  txt: {
+    label: 'Bloco 2',
+    badgeClass: 'txt',
+    icon: '\uD83D\uDCDC',
+    title: 'Interpretacao — Patch Notes',
+    switchText: 'Trocar para Matematica',
+    steps: [
+      'Revelar texto com cortina + 1a leitura',
+      'Grifar: amarelo=fato, azul=causa, rosa=quem',
+      'Riscar caminhos bloqueados (X vermelho)',
+      'Frase-resumo de ate 8 palavras'
+    ]
+  }
+};
+
+var currentBlock = 'mat';
+var checked = { mat: [false,false,false,false], txt: [false,false,false,false] };
+
+// ── Timer state ──
+var BLOCK_SECONDS = 600; // 10 min
+var timerSeconds = BLOCK_SECONDS;
+var timerRunning = false;
+var timerInterval = null;
+
+function getTimerColor(pct) {
+  // green → yellow → soft blue
+  if (pct > 0.5) {
+    // green to yellow
+    var t = (pct - 0.5) / 0.5;
+    var r = Math.round(45 + (244 - 45) * (1 - t));
+    var g = Math.round(106 + (162 - 106) * (1 - t));
+    var b = Math.round(79 + (97 - 79) * (1 - t));
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  } else {
+    // yellow to soft blue
+    var t2 = pct / 0.5;
+    var r2 = Math.round(78 + (244 - 78) * t2);
+    var g2 = Math.round(168 + (162 - 168) * t2);
+    var b2 = Math.round(222 + (97 - 222) * t2);
+    return 'rgb(' + r2 + ',' + g2 + ',' + b2 + ')';
+  }
+}
+
+function updateTimerDisplay() {
+  var m = Math.floor(timerSeconds / 60);
+  var s = timerSeconds % 60;
+  document.getElementById('timerDisplay').textContent =
+    (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+
+  var pct = timerSeconds / BLOCK_SECONDS;
+  var bar = document.getElementById('timerBar');
+  bar.style.width = (pct * 100) + '%';
+  bar.style.backgroundColor = getTimerColor(pct);
+}
+
+function toggleTimer() {
+  var btn = document.getElementById('btnStart');
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    btn.textContent = 'Continuar';
+    btn.className = 'btn-start';
+  } else {
+    timerRunning = true;
+    btn.textContent = 'Pausar';
+    btn.className = 'btn-pause';
+    timerInterval = setInterval(function() {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = 'Iniciar';
+        btn.className = 'btn-start';
+        // gentle pulse at zero
+        document.getElementById('timerDisplay').style.color = '#e94560';
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = BLOCK_SECONDS;
+  document.getElementById('btnStart').textContent = 'Iniciar';
+  document.getElementById('btnStart').className = 'btn-start';
+  document.getElementById('timerDisplay').style.color = '';
+  updateTimerDisplay();
+}
+
+// ── Checklist rendering ──
+function renderChecklist() {
+  var b = blocks[currentBlock];
+  var container = document.getElementById('checklist');
+  var dots = document.getElementById('progressDots');
+  var allDone = document.getElementById('allDone');
+  container.innerHTML = '';
+  dots.innerHTML = '';
+  allDone.classList.remove('show');
+
+  document.getElementById('blockBadge').textContent = b.label;
+  document.getElementById('blockBadge').className = 'block-badge ' + b.badgeClass;
+  document.getElementById('checklistIcon').textContent = b.icon;
+  document.getElementById('checklistLabel').textContent = b.title;
+  document.getElementById('switchBtn').textContent = b.switchText;
+
+  var doneCount = 0;
+  b.steps.forEach(function(text, i) {
+    var step = document.createElement('div');
+    step.className = 'step' + (checked[currentBlock][i] ? ' done' : '');
+    step.innerHTML = '<div class="step-check"></div><div class="step-text">' +
+      (i + 1) + '. ' + text + '</div>';
+    step.addEventListener('click', function() { toggleStep(i); });
+    container.appendChild(step);
+
+    var dot = document.createElement('div');
+    dot.className = 'dot' + (checked[currentBlock][i] ? ' filled' : '');
+    dots.appendChild(dot);
+
+    if (checked[currentBlock][i]) doneCount++;
+  });
+
+  if (doneCount === b.steps.length) {
+    allDone.classList.add('show');
+  }
+}
+
+function toggleStep(i) {
+  var wasChecked = checked[currentBlock][i];
+  checked[currentBlock][i] = !wasChecked;
+
+  if (!wasChecked) {
+    playCheckSound();
+    // check if all done
+    var allChecked = checked[currentBlock].every(function(v) { return v; });
+    if (allChecked) {
+      setTimeout(function() {
+        spawnConfetti();
+        playAllDoneSound();
+      }, 200);
+    }
+  }
+  renderChecklist();
+}
+
+// ── Block switch ──
+function switchBlock() {
+  currentBlock = (currentBlock === 'mat') ? 'txt' : 'mat';
+  renderChecklist();
+  resetTimer();
+}
+
+// ── Init ──
+updateTimerDisplay();
+renderChecklist();
+
+// OpenBoard / Sankore integration
+if (window.sankore) {
+  try {
+    window.sankore.enableDropOnWidget(false);
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
